@@ -11,16 +11,6 @@ import onnxruntime as ort
 from tqdm import tqdm
 
 MODEL_CATALOG: Dict[str, Dict] = {
-    # Legacy MiDaS small (fast, lower accuracy). Input typically NCHW 1x3x256x256.
-    "midas_v21_small_256": {
-        "url": "https://huggingface.co/julienkay/sentis-MiDaS/resolve/main/onnx/midas_v21_small_256.onnx",
-        "path": "models/midas_v21_small_256.onnx",
-        "input_size": (256, 256),  # (H, W)
-        "layout": "NCHW",
-        # MiDaS small uses a simple normalization close to (x - 0.5) / 0.5
-        "normalize": {"mean": [0.5, 0.5, 0.5], "std": [0.5, 0.5, 0.5]},
-        "keep_aspect": False,  # warp to square is acceptable for this small model
-    },
     # Depth Anything V1 ONNX (pre-exported weights hosted on GitHub)
     # Reference repo: https://github.com/fabio-sim/Depth-Anything-ONNX
     "depth_anything_v1_vits14_518": {
